@@ -10,7 +10,35 @@ A single command installs Docker (if needed), pulls the published image, and sta
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Fouchger/Castrarium/main/install.sh)"
 ```
 
-Prefer npm? Same script, run via `npx`:
+Prefer npm? Same script, run via `npx` — this needs Node.js/npm installed first (the curl method above doesn't):
+
+<details>
+<summary>Install Node.js/npm first, if you don't already have it</summary>
+
+**Ubuntu/Debian:**
+```bash
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+**Fedora:**
+```bash
+curl -fsSL https://rpm.nodesource.com/setup_lts.x | sudo -E bash -
+sudo dnf install -y nodejs
+```
+
+**RHEL/Rocky Linux:**
+```bash
+curl -fsSL https://rpm.nodesource.com/setup_lts.x | sudo -E bash -
+sudo yum install -y nodejs
+```
+
+**Arch Linux:**
+```bash
+sudo pacman -S nodejs npm
+```
+
+</details>
 
 ```bash
 sudo npx @fouchger/castrarium-installer@latest
