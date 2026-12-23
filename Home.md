@@ -6,7 +6,7 @@ This wiki is the source of truth for workflow, architecture, deployment and setu
 
 ## Get started
 
-- **[Production Deployment](Production-Deployment)** — one-line installer (`curl` or `npx`), plus manual Docker Compose setup, env vars, reverse proxy, backups
+- **[Production Deployment](Production-Deployment)** — one-line installer (`curl`), plus manual Docker Compose setup, env vars, reverse proxy, backups
 - **[Local Development Setup](Local-Development-Setup)** — run the Go API and Next.js frontend locally for development
 
 ## Features (A–Z)

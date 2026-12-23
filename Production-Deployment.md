@@ -10,41 +10,9 @@ A single command installs Docker (if needed), pulls the published image, and sta
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Fouchger/Castrarium/main/install.sh)"
 ```
 
-Prefer npm? Same script, run via `npx` — this needs Node.js/npm installed first (the curl method above doesn't):
+It installs Docker Engine + Compose if missing (via Docker's own `get.docker.com` script), creates `/opt/castrarium`, downloads the "pull, don't build" compose file (`docker-compose.release.yml`) pointing at `ghcr.io/fouchger/castrarium`, writes a default `.env` (only used by [Downloaders](Downloaders), only if one doesn't already exist), then runs `docker compose pull && docker compose up -d`. It's safe to re-run — re-running it upgrades the stack and never overwrites an existing `.env`.
 
-<details>
-<summary>Install Node.js/npm first, if you don't already have it</summary>
-
-**Ubuntu/Debian:**
-```bash
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-```
-
-**Fedora:**
-```bash
-curl -fsSL https://rpm.nodesource.com/setup_lts.x | sudo -E bash -
-sudo dnf install -y nodejs
-```
-
-**RHEL/Rocky Linux:**
-```bash
-curl -fsSL https://rpm.nodesource.com/setup_lts.x | sudo -E bash -
-sudo yum install -y nodejs
-```
-
-**Arch Linux:**
-```bash
-sudo pacman -S nodejs npm
-```
-
-</details>
-
-```bash
-sudo npx @fouchger/castrarium-installer@latest
-```
-
-Both methods do the same thing: install Docker Engine + Compose if missing (via Docker's own `get.docker.com` script), create `/opt/castrarium`, download the "pull, don't build" compose file (`docker-compose.release.yml`) pointing at `ghcr.io/fouchger/castrarium`, write a default `.env` (only used by [Downloaders](Downloaders), only if one doesn't already exist), then `docker compose pull && docker compose up -d`. It's safe to re-run — re-running it upgrades the stack and never overwrites an existing `.env`.
+> An `npx @fouchger/castrarium-installer@latest` method (same script, for people who'd rather not pipe curl into bash) is built but not yet published to npm — coming soon.
 
 Once it finishes, it prints the URL to open (`http://<host-ip>:5056`) and a link to [Authentication, Users & Permissions](Authentication-Users-and-Permissions) for creating your first account (there's no setup wizard — the first Plex sign-in becomes the admin).
 
@@ -154,7 +122,7 @@ These two mounts exist **only** to power [Downloaders](Downloaders) (Settings �
 
 ## Upgrading
 
-Installed via `install.sh` or `npx`? Just re-run the same command — it pulls the latest image and recreates the stack, and never overwrites your existing `.env`.
+Installed via `install.sh`? Just re-run the same command — it pulls the latest image and recreates the stack, and never overwrites your existing `.env`.
 
 Installed manually:
 
