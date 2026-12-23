@@ -10,7 +10,7 @@ A single command installs Docker (if needed), pulls the published image, and sta
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/Fouchger/Castrarium/main/install.sh)"
 ```
 
-It installs Docker Engine + Compose if missing (via Docker's own `get.docker.com` script), creates `/opt/castrarium`, downloads the "pull, don't build" compose file (`docker-compose.release.yml`) pointing at `ghcr.io/fouchger/castrarium`, writes a default `.env` (only used by [Downloaders](Downloaders), only if one doesn't already exist), then runs `docker compose pull && docker compose up -d`. It's safe to re-run — re-running it upgrades the stack and never overwrites an existing `.env`.
+It installs Docker Engine + Compose if missing (via Docker's own `get.docker.com` script), creates `~/castrarium` (for whichever user ran `sudo`, not root's own home — and chowns it to that user once the stack is up), downloads the "pull, don't build" compose file (`docker-compose.release.yml`) pointing at `ghcr.io/fouchger/castrarium`, writes a default `.env` (only used by [Downloaders](Downloaders), only if one doesn't already exist), then runs `docker compose pull && docker compose up -d`. It's safe to re-run — re-running it upgrades the stack and never overwrites an existing `.env`.
 
 > An `npx @fouchger/castrarium-installer@latest` method (same script, for people who'd rather not pipe curl into bash) is built but not yet published to npm — coming soon.
 
@@ -26,7 +26,7 @@ sudo CASTRARIUM_TAG=dev CASTRARIUM_PORT=5056 bash -c "$(curl -fsSL https://raw.g
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `CASTRARIUM_DIR` | `/opt/castrarium` | Where the compose file, `.env`, and (if you use it) named volumes live |
+| `CASTRARIUM_DIR` | `~/castrarium` (the invoking user's home, not root's) | Where the compose file, `.env`, and `appdata/` (each service's data) live |
 | `CASTRARIUM_TAG` | `latest` | Image tag to run — see the table below |
 | `CASTRARIUM_PORT` | `5056` | Host port the app is published on |
 
@@ -78,7 +78,7 @@ docker compose up -d
 This starts:
 
 - **`app`** — the Castrarium container, published on host port **5056** → container port 5055.
-- **`postgres`** — Postgres 18, with a named volume (`castrarium-postgres`) so data survives container recreation.
+- **`postgres`** — Postgres 18, storing its data in `appdata/postgres` (under `CASTRARIUM_DIR`) so it survives container recreation and is easy to find/back up directly.
 
 On first boot, the app automatically:
 1. Connects to Postgres and **runs all embedded SQL migrations** (idempotent — safe to restart at any time).
@@ -131,12 +131,14 @@ docker compose pull
 docker compose up -d
 ```
 
-Migrations run automatically and are safe to re-run; there's no manual migration step. The Postgres volume is untouched by an image upgrade.
+Migrations run automatically and are safe to re-run; there's no manual migration step. `appdata/` is untouched by an image upgrade.
 
 ## Backups
 
-Everything the app knows is in Postgres (the `castrarium-postgres` named volume) — there's no other state to back up on the host, aside from `.env` if you've configured Downloaders.
+Everything the app knows is in Postgres, under `appdata/postgres` (inside `CASTRARIUM_DIR`, `~/castrarium` by default) — there's no other state to back up on the host, aside from `.env` if you've configured Downloaders. Either back up that folder directly while the stack is stopped, or take a live logical dump:
 
 ```powershell
 docker exec castrarium-postgres pg_dump -U castrarium castrarium > backup.sql
 ```
+
+> **Upgrading from an older install?** Versions before [#93](https://github.com/Fouchger/Castrarium/pull/93) used a named Docker volume (`castrarium-postgres`) instead of `appdata/postgres`. Pulling this update starts a **new, empty** database — `pg_dump` from the old container first (command above, it still works against the old volume), then restore into the new one, if you have existing data to keep.
