@@ -30,8 +30,13 @@ Configure the container's user/group IDs (so files it writes are owned by your h
 
 An **Open WebUI** button links straight to the running instance once it's up.
 
+Two further sub-sections, both pre-seeded on first setup so there's nothing to configure before using [Movies](Movies):
+
+- **Advanced** — WebUI-level settings (e.g. connection limits) pushed into qBittorrent's own config, beyond the basics above.
+- **Categories** — save-path categories qBittorrent organizes downloads into. The Movies module's Grab action (`POST /movies/{id}/grab`) always tags a release with the `radarr-download` category (and expects a matching `radarr-complete` category once it finishes), so a grabbed release lands in the right place with no extra setup.
+
 > If you change the WebUI or torrenting port here, you also need to update the matching port mapping in `docker-compose.yml` — the settings page writes the *value* qBittorrent uses, but the Docker port **publish** mapping is a separate, static part of the compose file.
 
 ## API
 
-See [API Reference](API-Reference) — `/settings/gluetun/*` and `/settings/qbittorrent/*` cover get/save config, status, and the `up`/`stop`/`restart`/`pull` actions, all admin-gated.
+See [API Reference](API-Reference) — `/settings/gluetun/*` and `/settings/qbittorrent/*` (including `/qbittorrent/advanced` and `/qbittorrent/categories`) cover get/save config, status, and the `up`/`stop`/`restart`/`pull` actions, all admin-gated. See also [Settings > Docker](Settings#docker) for the cross-container **Update All** action.

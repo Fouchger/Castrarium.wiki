@@ -108,6 +108,17 @@ Set these under `app.environment` in `docker-compose.yml` (the checked-in file a
 
 Castrarium doesn't terminate TLS itself. Put it behind a reverse proxy (nginx, Caddy, Traefik, etc.) that forwards to port 5056, and set **Application URL** in Settings → General to the public URL you proxy it at (needed for links in notifications to resolve correctly).
 
+## The `/data` volume — the Movies module's own mount
+
+```yaml
+volumes:
+  - ${CASTRARIUM_HOST_DIR:-.}/data:/data
+```
+
+Unrelated to the Docker socket mount below. This is where the [Movies](Movies) module's downloaded/imported files live, shared between the `app` and `qbittorrent` containers at the same `/data` path so a file qBittorrent finishes writing to is the same file the app sees — needed for Library Import to scan real files and for Grab to complete correctly. Register subfolders of it under Settings → Root Folders once it's mounted (see [Movies > Root Folders](Movies#root-folders)).
+
+If your movies live on a NAS rather than local disk, the repo's `scripts/setup-shared-drive.sh` is an optional helper that mounts an SMB/CIFS share on the **host** at a path you can then point this volume at — see the [README](https://github.com/Fouchger/Castrarium#readme). It only runs on the host; it never touches Docker or this compose file.
+
 ## The Docker socket mount — what it's for and the risk it carries
 
 ```yaml

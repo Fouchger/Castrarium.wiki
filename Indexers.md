@@ -41,7 +41,9 @@ Point **Base URL** at the indexer's root (for example, a Prowlarr instance's per
 
 ## What this module is (and isn't)
 
-It's a generic Torznab/Newznab HTTP client — it does **not** implement Prowlarr's own per-site scraping engine ("Cardigann" definitions) for sites that don't natively speak Torznab. If you need that, run a real Prowlarr instance and point Castrarium's indexers at its per-indexer Torznab URLs, as described above.
+The Indexers module you configure and search above is a generic Torznab/Newznab HTTP client — it does **not** itself scrape sites that don't speak Torznab. If you need that today, run a real Prowlarr instance and point an indexer here at its per-indexer Torznab URLs, as described above.
+
+Separately, `internal/cardigann` is an in-progress, Prowlarr-"Cardigann"-compatible scraping engine with a small catalog of public-tracker definitions (`internal/cardigann/catalog` — 1337x, nyaa, bitsearch, linuxtracker, knaben, rutor, torrentkitty), backed by `internal/cfsolver` (a Cloudflare-challenge solver that drives a headless Firefox through a dedicated `cfsolver` sidecar container — see `docker-compose.yml`) for sites behind Cloudflare. **It isn't wired into any API route or UI yet** — no part of the Indexers module above calls into it — so it's backend infrastructure for a future "built-in public indexer catalog" feature, not something you can use yet.
 
 ## API
 

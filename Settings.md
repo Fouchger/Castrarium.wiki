@@ -1,6 +1,6 @@
 # Settings
 
-All Settings pages require `PermissionAdmin`. There are three tabs: General, Metadata Providers, and Notifications.
+All Settings pages require `PermissionAdmin`. There are ten tabs: General, Metadata Providers, Plex, Notifications, Downloaders (Gluetun/qBittorrent — see [Downloaders](Downloaders)), Root Folders (see [Movies](Movies#root-folders)), Docker, Jobs & Cache, Logs, and About.
 
 ## General
 
@@ -32,6 +32,10 @@ Movies are always sourced from TMDB — there's no alternative provider for movi
 - **TheTVDB** — backed by a real TheTVDB API v4 client (`internal/tvdb`)
 
 Use **Test** to verify connectivity/credentials for whichever provider(s) you've selected before saving.
+
+## Plex
+
+Configure the Plex server Castrarium syncs against: pick a server from your Plex account's device list (or enter one manually), then **Sync Libraries** to tell Castrarium which Plex libraries to scan for "already available" status (see [Discover, Requests & Blocklist](Discover-Requests-and-Blocklist)). A sync status/progress indicator and a manual re-sync trigger are both on this page. This is also what the very first Plex sign-in bootstraps against — see [Authentication, Users & Permissions](Authentication-Users-and-Permissions).
 
 ## Notifications
 
@@ -152,6 +156,24 @@ No external setup needed on this page — it just needs **Enable Agent** turned 
 
 Castrarium must be served over **HTTPS** for push to actually work (the warning on the page is not optional — browsers refuse push subscriptions over plain HTTP, `localhost` excepted). Once enabled server-side, each signed-in **user** opts in for themselves from their own Profile → Notifications page — there's no server-wide Test for this one.
 
+## Docker
+
+A management view of every container the stack defines — `app` and `postgres` included, not just Gluetun/qBittorrent — showing live status and offering per-container actions, plus an **Update All** button that pulls the latest images and recreates every container in one step (`internal/dockerctl`). A separate **Docker Hub** sub-section lets you point image lookups at a different registry/namespace if you're running a fork or a mirrored image. Shares its underlying status/action routes with [Downloaders](Downloaders)'s own Gluetun/qBittorrent controls.
+
+## Jobs & Cache
+
+![Jobs & Cache settings](images/settings-jobs.jpg)
+
+Lists Castrarium's background jobs (the real scheduler behind things like Plex library sync and blocklisted-tag processing) with their schedule and last-run status, plus a **Run Now** button per job. A separate **Cache** section lists in-memory caches (e.g. TMDB responses) with a **Flush** button per cache — useful if cached data looks stale and you don't want to wait for its natural expiry.
+
+## Logs
+
+A structured log viewer backed by `internal/applog` — the same logs the container emits to stdout, filterable and paginated in the UI instead of needing `docker logs`.
+
+## About
+
+Shows the running version (and, if **Version Check** is enabled in General, whether a newer release is available), build info, and links back to the repository and this wiki.
+
 ## API
 
-See [API Reference](API-Reference) — `/settings/main`, `/settings/metadatas`, and `/settings/notifications/*`.
+See [API Reference](API-Reference) — `/settings/main`, `/settings/metadatas`, `/settings/plex*`, `/settings/notifications/*`, `/settings/about`, `/settings/logs`, `/settings/jobs*`, `/settings/cache*`, `/settings/containers/update-all`, and `/settings/dockerhub`.

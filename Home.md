@@ -15,7 +15,8 @@ This wiki is the source of truth for workflow, architecture, deployment and setu
 - **[Discover, Requests & Blocklist](Discover-Requests-and-Blocklist)** — browsing TMDB, requesting media, approvals, blocklisting titles
 - **[Indexers](Indexers)** — the Prowlarr-based Torznab/Newznab indexer module (search, test, history)
 - **[Downloaders](Downloaders)** — managing the Gluetun VPN + qBittorrent containers from inside the app
-- **[Settings](Settings)** — General, Metadata Providers, Notifications (including a step-by-step setup guide per channel)
+- **[Movies](Movies)** — the Radarr-equivalent library module: quality profiles, missing/upgrade tracking, grab automation, calendar, collections, root folders, library import
+- **[Settings](Settings)** — General, Metadata Providers, Notifications (with a step-by-step setup guide per channel), Plex, Docker, Logs, Jobs & Cache, About
 - **[API Reference](API-Reference)** — the full REST API surface
 
 ## Project process

@@ -2,6 +2,8 @@
 
 These are Castrarium's core, Jellyseerr/Overseerr-style features: browse what's on TMDB, request what you want, have it approved, and keep unwanted titles off the board for everyone.
 
+> This is the *request* flow — "someone asked for this." It's intentionally separate from the [Movies](Movies) library module: approving a request here does not add anything to the Movies library, and vice versa. A title only enters the Movies library via that module's own Add Movie or Library Import.
+
 ## Discover
 
 ![Discover page](images/discover.jpg)

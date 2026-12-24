@@ -96,10 +96,11 @@ docker compose up -d
 
 ```
 cmd/server/          Go entrypoint
-internal/            Go packages (one per feature area — auth, blocklist, config,
-                      db, dockerctl, downloaders, httpapi, indexers, models,
-                      nextjs, notifications, plexapi, plexsync, qbittorrent,
-                      ratings, settingsapi, tmdb, tvdb)
+internal/            Go packages (one per feature area — applog, auth, blocklist,
+                      cache, cardigann, cfsolver, config, db, dockerctl,
+                      downloaders, httpapi, indexers, jobs, models, nextjs,
+                      notifications, plexapi, plexsync, qbittorrent, ratings,
+                      settingsapi, tmdb, tvdb)
 internal/db/migrations/  Embedded SQL migrations, run in filename order
 web/                  Next.js frontend (pages router), React + TypeScript + Tailwind
 web/shared-server/    TypeScript types mirroring the Go structs 1:1

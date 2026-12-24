@@ -24,8 +24,15 @@ GET  /search
   (admin) POST /plex/library/sync         PUT /plex/library/{libraryId}
   (admin) GET/POST   /plex/sync
   (admin) GET/PUT    /metadatas           POST /metadatas/test
+  (admin) GET  /about   GET /logs
+  (admin) GET  /jobs    POST /jobs/{jobId}/run
+  (admin) GET  /cache   POST /cache/{cacheId}/flush
+  (admin) POST /containers/update-all
   (admin) GET/POST   /gluetun             GET /gluetun/status    POST /gluetun/{action}
   (admin) GET/POST   /qbittorrent         GET /qbittorrent/status  POST /qbittorrent/{action}
+  (admin) GET/POST   /qbittorrent/advanced
+  (admin) GET/POST   /qbittorrent/categories
+  (admin) GET/POST   /dockerhub
   (admin) /notifications/*   (per-channel settings — one sub-path per channel)
 
 /auth
@@ -75,6 +82,18 @@ GET /watchproviders/{regions,movies,tv}
 /indexer   (all admin)
   GET /   POST /   GET /search   GET /history
   GET/PUT/DELETE /{id}   POST /{id}/test
+
+/movies   -- see Movies wiki page
+  GET /                         POST /                 (admin)
+  (admin) PUT /{id}/monitor     PUT /{id}/qualityprofile
+  (admin) POST /{id}/grab       DELETE /{id}
+GET /qualityprofile
+/wanted
+  GET /missing   GET /cutoffunmet
+(admin) GET /queue   GET /history
+GET /calendar   GET /collections
+(admin) /rootfolder: GET /   POST /   DELETE /{id}
+(admin) /libraryimport: GET /scan?rootFolderId=   POST /
 ```
 
 ## Authenticating API calls directly
@@ -102,3 +121,7 @@ The API surface above is backed by these tables (all created by embedded, idempo
 | `watchlist_item` | — | A user's personal watchlist |
 | `indexers` | 0010 | Configured Torznab/Newznab indexers |
 | `indexer_history` | 0011 | Test/search attempt log per indexer |
+| `movie_library` | 0014 | The [Movies](Movies) module's own library — independent of `media`/`media_request` |
+| `quality_profile` | 0015 | Named quality profiles (name + cutoff) |
+| `download_history` | 0016 | Grab/import events logged against a `movie_library` row |
+| `root_folder` | 0017 | Registered in-container paths movies can live under |
