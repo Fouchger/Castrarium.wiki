@@ -15,8 +15,7 @@ This wiki is the source of truth for workflow, architecture, deployment and setu
 - **[Discover, Requests & Blocklist](Discover-Requests-and-Blocklist)** — browsing TMDB, requesting media, approvals, blocklisting titles
 - **[Indexers](Indexers)** — the Prowlarr-based Torznab/Newznab indexer module (search, test, history)
 - **[Downloaders](Downloaders)** — managing the Gluetun VPN + qBittorrent containers from inside the app
-- **[Settings](Settings)** — General, Metadata Providers, Notifications
-- **[Notification Setup Guides](Notification-Setup-Guides)** — step-by-step setup for each notification channel (Discord, Email, Slack, Telegram, Gotify, ntfy, Pushbullet, Pushover, Webhook, Web Push)
+- **[Settings](Settings)** — General, Metadata Providers, Notifications (including a step-by-step setup guide per channel)
 - **[API Reference](API-Reference)** — the full REST API surface
 
 ## Project process
