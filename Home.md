@@ -16,6 +16,7 @@ This wiki is the source of truth for workflow, architecture, deployment and setu
 - **[Indexers](Indexers)** — the Prowlarr-based Torznab/Newznab indexer module (search, test, history)
 - **[Downloaders](Downloaders)** — managing the Gluetun VPN + qBittorrent containers from inside the app
 - **[Settings](Settings)** — General, Metadata Providers, Notifications
+- **[Notification Setup Guides](Notification-Setup-Guides)** — step-by-step setup for each notification channel (Discord, Email, Slack, Telegram, Gotify, ntfy, Pushbullet, Pushover, Webhook, Web Push)
 - **[API Reference](API-Reference)** — the full REST API surface
 
 ## Project process

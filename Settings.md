@@ -60,6 +60,8 @@ Available variables include `{{notification_type}}`, `{{event}}`, `{{subject}}`,
 
 Most channels above are configured server-wide here by an admin. Separately, each **user** has their own per-channel targets and a per-event opt-in/out map, editable from their own account settings (see [Authentication, Users & Permissions](Authentication-Users-and-Permissions)) — for example, your own Discord ID or Pushover keys, independent of the server-wide webhook/email setup.
 
+For a step-by-step walkthrough of setting up any specific channel — where to get its webhook URL/token and which field it goes in — see **[Notification Setup Guides](Notification-Setup-Guides)**. Each agent's own settings page also shows this same guidance inline.
+
 ## API
 
 See [API Reference](API-Reference) — `/settings/main`, `/settings/metadatas`, and `/settings/notifications/*`.
