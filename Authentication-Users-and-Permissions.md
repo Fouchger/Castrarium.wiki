@@ -1,8 +1,21 @@
 # Authentication, Users & Permissions
 
-## How login works
+## First run: the Setup wizard
 
-Castrarium has **no setup wizard**. The app's settings are seeded with `initialized: true` from the very first boot, and there's no `/setup` route — you land directly on `/login`.
+A brand-new instance's settings start with `initialized: false`. Every
+route redirects to **`/setup`** until that flips — there is no way to
+reach `/login` or any other page first. `/setup` walks through:
+
+1. **Choose Server Type** — Plex (the only option this build supports; Jellyfin/Emby are greyed out)
+2. **Sign In** — Plex OAuth. This is the same `POST /api/v1/auth/plex` call described below, so whoever completes this step becomes the app's first admin.
+3. **Configure Media Server** — pick/confirm the Plex server and which libraries to sync
+4. **Configure VPN** — Gluetun/NordVPN (or another supported provider) settings
+5. **Configure qBittorrent** — WebUI credentials and ports; can create the container from here
+6. **Configure Services** — currently just a notice that Radarr/Sonarr-style download automation isn't part of this build; "Finish Setup" calls `POST /api/v1/settings/initialize`, which sets `initialized: true` and unlocks every other route
+
+Once `initialized` is `true`, it never reverts, and the app behaves as
+described below — unauthenticated requests land on `/login` instead of
+`/setup`.
 
 ![Login page](images/login.jpg)
 
@@ -15,7 +28,9 @@ A toggle switches between the two when both are enabled, matching the look of Je
 
 ## The very first account — how admin bootstrap actually works
 
-There is no separate admin-setup step. Instead:
+There is no dedicated "create admin" form, even inside the Setup wizard.
+The wizard's own "Sign In" step is just the same Plex sign-in described
+here:
 
 > **The first time anyone signs in with Plex, if there are zero users in the database, that Plex account is created with full `PermissionAdmin` and becomes the app's admin.**
 

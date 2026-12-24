@@ -2,7 +2,7 @@
 
 These are Castrarium's core, Jellyseerr/Overseerr-style features: browse what's on TMDB, request what you want, have it approved, and keep unwanted titles off the board for everyone.
 
-> This is the *request* flow — "someone asked for this." It's intentionally separate from the [Movies](Movies) library module: approving a request here does not add anything to the Movies library, and vice versa. A title only enters the Movies library via that module's own Add Movie or Library Import.
+> This is the *request* flow — "someone asked for this," distinct from the [Movies](Movies) library module's "Castrarium is actively managing this title's file." They're not fully independent, though: **approving a movie-type request also adds it to the Movies library in the background**, using the default Quality Profile and the first registered Root Folder (`internal/httpapi/movies_handlers.go`, `addApprovedMovieToLibrary`) — as long as at least one Root Folder is already registered (`Settings → Root Folders`, or the Setup wizard's qBittorrent/Services steps don't set one up, so a fresh instance needs one added manually first). If no Root Folder exists yet, this step silently no-ops (logged as a warning) and the approval itself still succeeds — the request just doesn't reach the library until a Root Folder is added and the title is added some other way (Add Movie, Library Import). TV-type requests are never affected; there's no equivalent background add for series.
 
 ## Discover
 

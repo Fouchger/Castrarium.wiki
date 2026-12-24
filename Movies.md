@@ -2,7 +2,7 @@
 
 The Movies module is Castrarium's own Radarr-equivalent: a managed library of movies you want on disk, with quality profiles, missing/upgrade tracking, a release calendar, grab automation into qBittorrent, and import of files you already have. It has no Jellyseerr/Overseerr upstream equivalent — it's new to Castrarium, built alongside [Downloaders](Downloaders).
 
-**It is deliberately separate from [Discover, Requests & Blocklist](Discover-Requests-and-Blocklist).** Requests are the Jellyseerr-style "someone asked for this" flow; the Movies library is "Castrarium is actively managing this title's file." Approving a request does **not** add anything here — a title only enters the Movies library via **Add Movie** or **Library Import**, below.
+**It's conceptually distinct from [Discover, Requests & Blocklist](Discover-Requests-and-Blocklist)**, but not fully independent: Requests are the Jellyseerr-style "someone asked for this" flow, while the Movies library is "Castrarium is actively managing this title's file" — and **approving a movie-type request adds it here automatically**, in the background, once at least one Root Folder is registered (see [Discover, Requests & Blocklist](Discover-Requests-and-Blocklist) for the exact conditions). Besides that one path, a title otherwise only enters the Movies library via **Add Movie** or **Library Import**, below.
 
 Movie, quality-profile and queue/history routes require `PermissionAdmin` except read-only library/wanted/calendar/collections views, which only require being logged in.
 
