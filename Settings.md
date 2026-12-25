@@ -53,7 +53,7 @@ Nine notification channels are supported, each independently enabled and configu
 | Pushover | Per-user application token, user key, and sound |
 | Gotify | Self-hosted push |
 | ntfy.sh | Self-hosted push |
-| Web Push | Browser push notifications |
+| Web Push | Browser push notifications — UI only, not yet implemented (see setup guide below) |
 | **Webhook** (generic) | Fully templated — see below |
 
 The generic **Webhook** agent is the most flexible: you edit the raw JSON payload template sent on each event, add custom HTTP headers (plus an optional Authorization header), and use `{{placeholder}}` template variables — available both in the payload body and, experimentally, in the webhook URL itself — resolved per-notification:
@@ -78,7 +78,8 @@ Every agent follows the same final two steps: tick **Enable Agent**, pick at lea
 2. **In Castrarium**, go to Settings → Notifications → Discord and fill in:
    - **Webhook URL** — paste what you copied (required)
    - **Enable Agent** — tick this on, or saving won't take effect
-   - Everything else (Bot Username, Bot Avatar URL, Role ID, Thread ID, Embed Poster) is optional — leave blank unless you want to customize them
+   - Everything else (Bot Username, Bot Avatar URL, **Notification Role ID**, Thread ID, Embed Poster) is optional — leave blank unless you want to customize them
+   - **Enable Mentions** — tick this if you want the role above actually @mentioned (pinged) rather than just shown
    - Pick which notification types should go to Discord
 3. Click **Test** — it should post a test message to that channel. If it succeeds, click **Save**.
 
@@ -89,9 +90,12 @@ If Test fails, the most common causes are: the webhook URL was deleted/regenerat
 1. **Get your SMTP details** from your email provider. For example, Gmail: host `smtp.gmail.com`, port `587`, encryption "Use STARTTLS if available", and an **app password** (not your normal account password — Gmail and most providers require a separate app-specific password for SMTP).
 2. **In Castrarium**, fill in:
    - **Sender Address** — the "From" address recipients will see (required)
+   - **Sender Name** — optional, defaults to the app title if left blank
    - **SMTP Host** / **SMTP Port** (required)
    - **SMTP Username** / **SMTP Password** — your account's SMTP login (the app password, for Gmail)
-   - **Encryption Method** — match what your provider expects; "Use STARTTLS if available" works for most
+   - **Encryption Method** — one of **None**, **Use STARTTLS if available** (default), **Always use STARTTLS**, or **Use Implicit TLS**; match what your provider expects — "Use STARTTLS if available" works for most
+   - **Require user email** — optional, blocks sending to any user who hasn't set an email address
+   - **Allow Self-Signed Certificates** — optional, only needed for a self-hosted mail server with a self-signed cert
 3. Click **Test**, then **Save**.
 
 If Test fails, double check the app password (a regular account password will usually be rejected) and that the port matches the encryption method (465 for Implicit TLS, 587 for STARTTLS).
@@ -111,6 +115,7 @@ If Test fails, double check the app password (a regular account password will us
    - **Chat ID** (required)
    - **Bot Username** — optional, lets users also message your bot to configure their own personal notifications
    - **Thread/Topic ID** — only needed if your group chat has topics enabled
+   - **Send Silently** — optional, sends notifications with no sound
 4. Click **Test**, then **Save**.
 
 #### Gotify
@@ -118,14 +123,14 @@ If Test fails, double check the app password (a regular account password will us
 Requires a [Gotify](https://gotify.net/) server you run or have access to.
 
 1. In Gotify's own web UI, go to **Apps → Create Application** to get an **Application Token**.
-2. **In Castrarium**, enter that server's **Server URL** and the **Application Token**.
+2. **In Castrarium**, enter that server's **Server URL** and the **Application Token**. **Priority** (a number, default `0`) is optional — higher values are how Gotify clients flag urgency.
 3. Click **Test**, then **Save**.
 
 #### ntfy (ntfy.sh)
 
 1. **Pick a topic name** — this is just a channel name, not an account. Anyone who knows the topic name can read it, so pick something hard to guess (e.g. a random string) if the messages are sensitive.
 2. Use a public server like `https://ntfy.sh`, or point **Server root URL** at your own self-hosted ntfy instance.
-3. **In Castrarium**, enter the **Server root URL** and **Topic**. No username/password or token is needed unless your server requires authentication (ntfy.sh's default public topics don't).
+3. **In Castrarium**, enter the **Server root URL** and **Topic**. If your server needs authentication, tick exactly one of the two (mutually exclusive) checkboxes: **Username/Password** (reveals Username + Password fields) or **Access Token**. ntfy.sh's default public topics need neither. **Priority** (Minimum/Low/Default/High/Urgent) is optional.
 4. Click **Test**, then **Save**. Subscribe to the same topic in the ntfy app or at `https://ntfy.sh/<your-topic>` to receive it.
 
 #### Pushbullet
@@ -138,7 +143,7 @@ Requires a [Gotify](https://gotify.net/) server you run or have access to.
 
 1. Register an application at [pushover.net/apps/build](https://pushover.net/apps/build) to get an **Application API Token**.
 2. Find your **User Key** (30 characters) on your [pushover.net](https://pushover.net/) dashboard — this can also be a Group Key if you want to notify a group.
-3. **In Castrarium**, enter the **Application API Token** and **User or Group Key**.
+3. **In Castrarium**, enter the **Application API Token** and **User or Group Key**. **Embed Poster** (optional) attaches the media's poster image to the push; **Notification Sound** is optional too (currently only offers "Device Default").
 4. Click **Test**, then **Save**.
 
 #### Webhook (generic)
@@ -146,15 +151,17 @@ Requires a [Gotify](https://gotify.net/) server you run or have access to.
 Use this when none of the above fit — it posts an HTTP `POST` with a JSON body to any endpoint you choose: your own server, an automation tool (n8n, etc.), or a service's own webhook trigger.
 
 1. **Webhook URL** — where to send the request (required).
-2. **Authorization Header** / **Custom Headers** — optional, for endpoints that need authentication.
-3. **JSON Payload** — the default template covers the common fields; customize it using the `{{variable}}` placeholders listed above — these get substituted per notification. **Support URL Variables** (experimental) also allows `{{variables}}` inside the Webhook URL itself.
-4. Click **Test**, then **Save**.
+2. **Authorization Header** — optional, a single header value for endpoints that need a bearer/API token.
+3. **Custom Headers** — optional, a repeatable list of arbitrary header name/value pairs (**Add Header** to add more). You can't also add a custom header literally named "Authorization" while the Authorization Header field above is filled in — Castrarium rejects that combination as a conflict.
+4. **JSON Payload** — the default template covers the common fields; customize it using the `{{variable}}` placeholders — `{{notification_type}}`, `{{event}}`, `{{subject}}`, `{{message}}`, `{{image}}`, `{{media_type}}`, `{{media_tmdbid}}`, `{{request_id}}`, `{{requestedBy_username}}`, `{{requestedBy_email}}`, `{{notifyuser_username}}`, `{{notifyuser_email}}` — these get substituted per notification. **Support URL Variables** (experimental) also allows `{{variables}}` inside the Webhook URL itself.
+5. Click **Test**, then **Save**.
 
 #### Web Push
 
-No external setup needed on this page — it just needs **Enable Agent** turned on and at least one notification type selected, then **Save**.
+> [!WARNING]
+> **Not implemented in this rewrite.** The toggle, HTTPS warning and per-user opt-in page exist in the UI, but there are no VAPID keys, service worker or push-subscription storage behind them — enabling this agent and testing it will always fail, and no push notifications are actually delivered. The settings below describe the UI as it exists today; it needs real push-delivery support before it does anything.
 
-Castrarium must be served over **HTTPS** for push to actually work (the warning on the page is not optional — browsers refuse push subscriptions over plain HTTP, `localhost` excepted). Once enabled server-side, each signed-in **user** opts in for themselves from their own Profile → Notifications page — there's no server-wide Test for this one.
+The page itself just needs **Enable Agent** turned on and at least one notification type selected, then **Save**. **Embed Poster** (optional) is also present, for whenever push delivery is implemented. Castrarium would also need to be served over **HTTPS** for push to work at all once it is (browsers refuse push subscriptions over plain HTTP, `localhost` excepted) — the page's own warning about this is already there, ahead of the feature.
 
 ## Docker
 
